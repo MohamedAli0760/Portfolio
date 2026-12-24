@@ -381,6 +381,45 @@
             color: #475569;
         }
 
+        /* --- CHARTS GALLERY --- */
+        .charts-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .chart-item {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-bottom: 1px solid #e2e8f0;
+            background-color: #fff;
+            padding: 8px;
+        }
+
+        .chart-caption {
+            padding: 14px 16px;
+            font-size: 0.88rem;
+            color: #475569;
+            flex-grow: 1;
+        }
+
+        .chart-caption strong {
+            color: #0f172a;
+            display: block;
+            margin-bottom: 4px;
+        }
+
         /* Contact Links */
         .contact-link {
             color: #2563eb;
@@ -401,6 +440,9 @@
             }
             .project-card {
                 padding: 24px;
+            }
+            .charts-gallery {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -591,20 +633,63 @@
                 <div class="project-subheading">Execution Evidence</div>
                 <div class="evidence-gallery">
                     <div class="evidence-item">
-                        <!-- Matched to project1-terminal-2.png (Dataset Ingestion) -->
                         <img src="project1-terminal-2.png" alt="Terminal output showing dataset ingestion and initial display of 7,000 records">
                         <div class="evidence-caption">
                             <strong>Dataset Ingestion &amp; Initial Display:</strong> Terminal output showing Phase 4 execution, ingestion of 7,000 password security records, first 5 records, and schema verification.
                         </div>
                     </div>
                     <div class="evidence-item">
-                        <!-- Matched to project1-terminal-1.png (Final Summary Dashboard) -->
                         <img src="project1-terminal-1.png" alt="Final Summary Dashboard showing 8,050 events scanned and 4,545 flagged incidents">
                         <div class="evidence-caption">
                             <strong>Final Summary Dashboard:</strong> Summary of 8,050 total events scanned, 4,545 flagged incidents (56.46%), average login attempts (5.50), and average strength score (59.90).
                         </div>
                     </div>
                 </div>
+
+                <!-- 5 EXPORTED ANALYTICAL CHARTS -->
+                <div class="project-subheading">Exported Analytical Visualizations (5 Charts)</div>
+                <div class="charts-gallery">
+                    <div class="chart-item">
+                        <img src="chart-1-breach-risk.png" alt="Breach Risk Distribution: Dataset 1 vs Dataset 2">
+                        <div class="chart-caption">
+                            <strong>Breach Risk Distribution (DS1 vs DS2)</strong>
+                            Compares High, Medium, and Low breach-risk classifications across both datasets, showing Dataset 1 skewed heavily toward Low and High risk buckets.
+                        </div>
+                    </div>
+
+                    <div class="chart-item">
+                        <img src="chart-2-strength-distribution.png" alt="Distribution of Password Strength Scores (Dataset 2)">
+                        <div class="chart-caption">
+                            <strong>Password Strength Score Distribution (DS2)</strong>
+                            Histogram of strength scores (0–100) across 1,000 records, highlighting a peak near 100 and broad mid-range distribution around 25–75.
+                        </div>
+                    </div>
+
+                    <div class="chart-item">
+                        <img src="chart-3-length-vs-strength.png" alt="Password Length vs Strength Score (Dataset 2)">
+                        <div class="chart-caption">
+                            <strong>Password Length vs. Strength Score (DS2)</strong>
+                            Scatter plot demonstrating a strong positive correlation between character length (5–20 chars) and strength score.
+                        </div>
+                    </div>
+
+                    <div class="chart-item">
+                        <img src="chart-4-login-attempts.png" alt="Distribution of Login Attempts per Account (Dataset 1)">
+                        <div class="chart-caption">
+                            <strong>Login Attempts per Account (DS1)</strong>
+                            Distribution of login attempts (1–10) across 7,000 accounts, used to configure brute-force behavioral thresholds.
+                        </div>
+                    </div>
+
+                    <div class="chart-item">
+                        <img src="chart-5-flagged-pie.png" alt="Proportion of Flagged Suspicious Accounts (Dataset 1)">
+                        <div class="chart-caption">
+                            <strong>Flagged Suspicious Accounts (DS1)</strong>
+                            Pie chart showing 4,012 flagged suspicious accounts (57.3%) versus 2,988 non-flagged accounts (42.7%) in Dataset 1.
+                        </div>
+                    </div>
+                </div>
+
             </article>
 
         </section>
